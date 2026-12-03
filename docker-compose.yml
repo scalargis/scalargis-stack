@@ -55,13 +55,16 @@ services:
       GEOWEBCACHE_CACHE_DIR: /opt/geoserver/gwc-dir
       GEOSERVER_LOG_LOCATION: /opt/geoserver/logs/geoserver.log
       INSTALL_EXTENSIONS: "true"
-      STABLE_EXTENSIONS: authkey,excel,geopkg-output,importer,inspire,monitor,vectortiles
+      STABLE_EXTENSIONS: authkey,excel,geopkg-output,importer,inspire,monitor,vectortiles,ogcapi-features
+      COMMUNITY_EXTENSIONS: ogcapi-maps,ogcapi-styles,ogcapi-tiles
+      COMMUNITY_PLUGIN_URL: ""
       PROXY_BASE_URL: $${X-Forwarded-Proto}://$${Host}/geoserver
       PROXY_BASE_URL_HEADERS: "true"
     volumes:
       - geoserver-data:/opt/geoserver/data-dir
       - geoserver-gwc:/opt/geoserver/gwc-dir
       - geoserver-logs:/opt/geoserver/logs
+      - ./gs-extensions:/opt/additional_libs
     restart: unless-stopped
     depends_on:
       db:

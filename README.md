@@ -45,6 +45,14 @@ The stack builds the server image and the app image on your machine. It pulls no
 | `geoserver` | Your own map services |
 | `proxy` | nginx on port 80 |
 
+## OGC API
+
+GeoServer serves OGC API Features, Maps, Tiles, and Styles at `/geoserver/ogc/<api>/v1`. The first start downloads
+`ogcapi-features` into `gs-extensions/`. Maps, Tiles, and Styles are GeoServer community modules with nightly builds
+only, so the stack downloads none. To add them, put `geoserver-<version>-ogcapi-{maps,styles,tiles}-plugin.zip` of
+the matching GeoServer line in `gs-extensions/`, each with only its `gs-ogcapi-<api>` and `gs-web-<api>` jars, and
+run `docker compose up -d --force-recreate geoserver`.
+
 ## Update
 
 ```sh
